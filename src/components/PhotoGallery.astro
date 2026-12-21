@@ -6,18 +6,48 @@ import SectionHeading from './SectionHeading.astro';
 const { lang } = Astro.props as { lang: Lang };
 const data: any = yaml.load(fs.readFileSync('src/data/photos.yaml', 'utf8'));
 const photos: any[] = data.photos ?? [];
+// 有這個欄位，照片下方就出現 Google Drive 花絮相簿的連結卡片
+const albumUrl: string | undefined = data.album_url;
+const alt = (p: any) => p[`alt_${lang}`] ?? p.alt_zh ?? p.alt ?? '';
+const albumTxt = lang === 'zh'
+  ? { title: '活動花絮', desc: '更多會議當日照片收錄於 Google 雲端硬碟相簿', cta: '瀏覽相簿' }
+  : { title: 'Event Highlights', desc: 'More photos from the conference are available in our Google Drive album', cta: 'View Album' };
 ---
 {photos.length > 0 && (
   <section id="photos" class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
     <SectionHeading title={t(lang, 'section.photos')} subtitle={t(lang, 'section.photosSub')} />
     {photos.length === 1 ? (
       <div class="overflow-hidden rounded-2xl shadow-[0_2px_14px_rgba(30,41,59,.06)]">
-        <img src={photos[0].src} alt={photos[0].alt ?? ''} class="block w-full" loading="lazy" />
+        <img
+          src={photos[0].src}
+          srcset={photos[0].srcset}
+          sizes={photos[0].srcset ? '(min-width: 1152px) 1088px, calc(100vw - 40px)' : undefined}
+          width={photos[0].width}
+          height={photos[0].height}
+          alt={alt(photos[0])}
+          class="block h-auto w-full"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     ) : (
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-        {photos.map((p: any) => <img src={p.src} alt={p.alt ?? ''} class="aspect-square w-full rounded-2xl object-cover" loading="lazy" />)}
+        {photos.map((p: any) => <img src={p.src} alt={alt(p)} class="aspect-square w-full rounded-2xl object-cover" loading="lazy" />)}
       </div>
+    )}
+    {albumUrl && (
+      <a
+        href={albumUrl}
+        target="_blank"
+        rel="noopener"
+        class="mt-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-2xl border-2 border-accent bg-surface p-6 shadow-[0_2px_14px_rgba(30,41,59,.06)] transition-transform hover:-translate-y-0.5"
+      >
+        <div>
+          <h3 class="text-base font-bold text-ink">{albumTxt.title}</h3>
+          <p class="mt-1 text-[13.5px] leading-relaxed text-muted">{albumTxt.desc}</p>
+        </div>
+        <span class="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-contrast">{albumTxt.cta} →</span>
+      </a>
     )}
   </section>
 )}

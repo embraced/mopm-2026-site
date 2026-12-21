@@ -1,5 +1,10 @@
-# ⚠️ 2025 示範資料（demo）— 取自 2025 活動照片頁，主辦可換成 2026 會後照片
-# 更多 2025 照片：https://drive.google.com/drive/folders/1vqqLvKcZHZ7PY4zsfR0f3zuv9J_9yqlj
+# 2026 會後照片（主辦 2026-12-21 提供）。原圖 3504×2336 存在私有 repo imports/，這裡是 WebP 縮圖。
+# album_url 在，照片下方就出現「更多活動花絮」按鈕；刪掉這行按鈕就消失。
+album_url: "https://drive.google.com/drive/folders/1ZRzvynbBn3wYJG4y16y8xuuSqhHmt_xl"
 photos:
-  - src: "/photos/activity-2025-group.jpg"
-    alt: "2025 MOPM 多體學及精準醫學聯合會議大合照"
+  - src: "/photos/group-2026-2400w.webp"
+    srcset: "/photos/group-2026-1200w.webp 1200w, /photos/group-2026-2400w.webp 2400w"
+    width: 2400
+    height: 1600
+    alt_zh: "2026 MOPM 多體學及精準醫學聯合會議大合照"
+    alt_en: "Group photo of MOPM 2026, the Multiomics and Precision Medicine Joint Conference"
