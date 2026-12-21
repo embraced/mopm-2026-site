@@ -11,7 +11,7 @@ import yaml from 'js-yaml';
 import fs from 'node:fs';
 const { lang } = Astro.props as { lang: Lang };
 const agenda = loadAgenda();
-// 會議手冊下載連結：conference.yaml 的 handbook_url 在才顯示（與 HandbookNotice 同一個開關）
+// 會議手冊下載連結：conference.yaml 的 handbook_url 在才顯示（HandbookNotice 已在 2026-12-21 下架，這個連結保留）
 const handbookUrl: string | undefined = (yaml.load(fs.readFileSync('src/data/conference.yaml', 'utf8')) as any).handbook_url;
 ---
 <section id="agenda" class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">

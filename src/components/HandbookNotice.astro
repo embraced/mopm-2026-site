@@ -9,8 +9,9 @@ const c: any = yaml.load(fs.readFileSync('src/data/conference.yaml', 'utf8'));
   會議手冊公告 — banner 下第一眼的 gold 公告條（2026-11-10 起取代海報名單公告）。
   海報名單仍在 PosterSection 的卡片裡（poster_list_url）。
 
-  渲染條件是 conference.yaml 的 handbook_url 還在；下架 = 刪掉那一行
-  （議程區的下載連結也會一起消失）。手冊是主辦 PDF 壓縮到 150 dpi 的版本，
+  2026-12-21 會後下架：兩個首頁不再引用這個元件，但保留檔案。要重新上架，在
+  pages/index.astro 與 pages/en/index.astro 加回 <HandbookNotice />。
+  元件本身仍以 conference.yaml 的 handbook_url 為渲染條件。手冊是主辦 PDF 壓縮到 150 dpi 的版本，
   因為原檔 45 MB 超過 Cloudflare 單檔 25 MiB 上限。
 */
 const url: string | undefined = c.handbook_url;
